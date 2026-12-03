@@ -62,3 +62,10 @@ your first event.
 - `len(h)` — number of distinct non-empty buckets.
 - `Bucket(start, end, count)` — frozen dataclass with `.width` and `in`
   support for the half-open interval.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
